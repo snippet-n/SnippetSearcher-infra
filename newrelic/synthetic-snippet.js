@@ -6,7 +6,7 @@
 const assert = require("assert");
 
 const BASE = "__BASE__";
-const AUTH0 = "https://dev-eadjutr73y1lgdc5.us.auth0.com/oauth/token";
+const AUTH0 = "https://dev-s1bfrx4qek407hcw.us.auth0.com/oauth/token";
 
 // $http con la API de request (callbacks), envuelta en una promesa.
 function pedir(options) {
