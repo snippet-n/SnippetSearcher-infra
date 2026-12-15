@@ -26,7 +26,7 @@ type Ambiente = (typeof ambientes)[number];
 // Los ambientes que ya mandan datos a New Relic. Uno que todavía no reporta
 // (porque no llegó el pase a prod) se crea igual, pero apagado: synthetics en
 // pausa, alertas desactivadas y sin avisos. Si no, avisaría que todo está caído.
-const activos: ReadonlySet<Ambiente> = new Set(["dev", "prod"]);
+const activos: ReadonlySet<Ambiente> = new Set(["dev"]);
 
 // Los servicios con agente Java (APM). En New Relic se llaman "<servicio> (<ambiente>)".
 const serviciosJava = ["snippet-service", "permission-service", "printscript-service", "asset-service"];
@@ -42,7 +42,7 @@ function requireEnv(name: string): string {
     return value;
 }
 
-const dominio = (ambiente: Ambiente) => `snippetsearcher-${ambiente}.duckdns.org`;
+const dominio = (ambiente: Ambiente) => `snippet-n-${ambiente}.duckdns.org`;
 
 // --- Credencial de los synthetics ---------------------------------------------
 
