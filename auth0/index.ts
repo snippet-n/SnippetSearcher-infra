@@ -24,11 +24,7 @@ const readSnippets = "read:snippets";
 const writeSnippets = "write:snippets";
 
 // Desde dónde se usa la UI: local (Vite), dev y prod.
-const uiOrigins = [
-    "http://localhost:5173",
-    "https://snippetsearcher-dev.duckdns.org",
-    "https://snippetsearcher-prod.duckdns.org",
-];
+const uiOrigins = requireEnv("UI_ORIGINS").split(",").map((origin) => origin.trim());
 
 // --- API (los servicios) ---------------------------------------------------
 
